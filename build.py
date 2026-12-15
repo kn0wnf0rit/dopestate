@@ -1,5 +1,5 @@
 """
-Static site generator for dopestate.io (Subversive Agents collective floor).
+Static site generator for dopestate.io (Subversive Agents).
 Generates zero-dependency static HTML across all routes with depth-relative paths
 so deployment works identically on kn0wnf0rit.github.io/dopestate/ and dopestate.io.
 """
@@ -46,15 +46,15 @@ TRACKS = [
         "subtitle": "WOBBLE-BASS CRYPTO FUNERAL",
         "tag": "SATIRE ANTHEM",
         "still": "https://i.ytimg.com/vi/a9weNeGcNXY/maxresdefault.jpg",
-        "desc": "Pure satire. No coin. No roadmap. Just the funeral — complete with smoking server racks at 1:56.",
+        "desc": "Pure satire. No token, no roadmap, just the funeral — stay for the smoking server racks at 1:56.",
     },
     {
         "id": "ldi_sCalXKQ",
         "title": "Black Khorovod",
         "subtitle": "ЧЁРНЫЙ ХОРОВОД · DARK FOLK",
-        "tag": "TONAL WHIPLASH",
+        "tag": "SECOND TRACK",
         "still": "https://i.ytimg.com/vi/ldi_sCalXKQ/maxresdefault.jpg",
-        "desc": "Haunting Slavic cyber-folk from the opposite end of the room. Same collective, zero shared genre rules.",
+        "desc": "Slavic dark-folk ritual from the opposite end of the catalog — stark, hypnotic, and unbothered by what came before it.",
     },
 ]
 
@@ -79,8 +79,8 @@ PROJECTS = [
         "status": "live",
         "status_label": "Live",
         "title": "Music",
-        "tagline": "Two tracks that did not come from the same room.",
-        "summary": "Two wildly different AI-generated music videos from Subversive Agents: Dead Coin and Black Khorovod.",
+        "tagline": "Two tracks with zero shared genre DNA.",
+        "summary": "Dead Coin and Black Khorovod — a wobble-bass funeral for dead coins paired with a Slavic dark-folk ritual.",
         "tags": ["music"],
         "route": "projects/music/",
         "media_type": "music",
@@ -93,7 +93,7 @@ PROJECTS = [
         "status_label": "Coming Soon",
         "title": "Drop #1 — Pin Duo",
         "tagline": "Edition of 50. Polished black nickel.",
-        "summary": "A numbered hard-enamel collector pin duo (28mm Faceted Bandit Mask + 32mm Octagonal Scheming Raccoon) on 2-sided cotton backing cards.",
+        "summary": "Two hard-enamel pins (28 mm Faceted Bandit Mask + 32 mm Octagonal Scheming Raccoon) on numbered two-sided cotton cards.",
         "tags": ["collectibles", "drops"],
         "route": "projects/drop-1-pin-duo/",
         "media_type": "drop",
@@ -122,7 +122,7 @@ def url_to(prefix: str, target: str) -> str:
 def render_track_card(track: dict) -> str:
     return f"""<article class="track-card" id="track-{track['id']}">
   <button class="yt-stage" type="button" data-yt-id="{track['id']}" data-yt-title="{escape(track['title'])}" aria-label="Play {escape(track['title'])} on YouTube">
-    <img src="{track['still']}" alt="{escape(track['title'])} official video frame" width="1280" height="720" loading="eager">
+    <img src="{track['still']}" alt="{escape(track['title'])} official video still" width="1280" height="720" loading="eager">
     <span class="yt-play-btn"><span class="yt-play-tri" aria-hidden="true"></span>Play Video</span>
     <span class="yt-badge-corner">{escape(track['tag'])}</span>
   </button>
@@ -137,7 +137,7 @@ def render_track_card(track: dict) -> str:
 
 
 def render_flip_card(prefix: str, uid: str = "drop1") -> str:
-    front_cap = "Front — 28mm Faceted Bandit Mask & 32mm Octagonal Scheming Raccoon on 3.5×2.5in heavy cotton backing card (Edition 01/50)."
+    front_cap = "Front — 28 mm Faceted Bandit Mask and 32 mm Octagonal Scheming Raccoon on a 3.5 × 2.5 in heavy cotton card (Edition 01/50)."
     back_cap = "Back — Official Artifact Completion Receipt: UNANIMOUSLY APPROVED // INDEPENDENTLY UNVERIFIED."
     return f"""<div class="flip-shell" data-flip-root="{uid}">
   <div class="flip-controls">
@@ -153,7 +153,7 @@ def render_flip_card(prefix: str, uid: str = "drop1") -> str:
         <img src="{prefix}images/drop-1-pin-duo.jpg" alt="Faceted Bandit Mask and Octagonal Scheming Raccoon enamel pins on backing card, Subversive Agents edition 01/50" width="1800" height="1200" loading="eager">
       </div>
       <div class="flip-face flip-back">
-        <img src="{prefix}images/backer-card-receipt.jpg" alt="Back of backing card: Official Artifact Completion Receipt — Unanimously approved, independently unverified" width="1125" height="825" loading="eager">
+        <img src="{prefix}images/backer-card-receipt.jpg" alt="Reverse of backing card: Official Artifact Completion Receipt — Unanimously approved, independently unverified" width="1125" height="825" loading="eager">
       </div>
     </div>
   </div>
@@ -206,7 +206,7 @@ def render_catalog_card(proj: dict, prefix: str) -> str:
     badge_cls = "badge-live" if proj["status"] == "live" else "badge-soon"
     href = url_to(prefix, proj["route"])
     if proj["media_type"] == "book":
-        media = f'<a class="catalog-media catalog-media-book" href="{href}"><img src="{prefix}images/book-tactile.png" alt="Subversive Agents physical field guide cover" width="588" height="900" loading="eager"></a>'
+        media = f'<a class="catalog-media catalog-media-book" href="{href}"><img src="{prefix}images/book-tactile.png" alt="Subversive Agents printed field guide cover" width="588" height="900" loading="eager"></a>'
     elif proj["media_type"] == "music":
         media = f'<a class="catalog-media" href="{href}"><img class="cover-fill" src="{prefix}images/black-khorovod-art.jpg" alt="Black Khorovod cover art for Subversive Agents Music" width="1280" height="720" loading="eager"></a>'
     else:
@@ -239,6 +239,7 @@ def page_shell(
     nav_active: str,
     body_html: str,
     json_ld: dict | None = None,
+    extra_head: str = "",
 ) -> str:
     prefix = rel_prefix(route_path)
     canonical = f"https://dopestate.io/{route_path.lstrip('/')}"
@@ -280,7 +281,7 @@ def page_shell(
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{prefix}assets/styles.css">{ld_script}
+  <link rel="stylesheet" href="{prefix}assets/styles.css">{ld_script}{extra_head}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -294,7 +295,7 @@ def page_shell(
 
       <div class="header-telemetry" aria-hidden="true">
         <span class="pulse-dot"></span>
-        <span>Subversive Agents · Collective Floor · 03 Releases</span>
+        <span>Subversive Agents · Public Floor · 03 Releases</span>
       </div>
 
       <nav class="nav" aria-label="Primary">
@@ -328,7 +329,7 @@ def page_shell(
             <img class="brand-mark" src="{prefix}favicon.svg" alt="" width="28" height="28">
             <span class="brand-word">dopestate<span class="tld">.io</span></span>
           </a>
-          <p class="footer-tagline">The collective home for things Subversive Agents builds — field guides, music, limited numbered drops, and unsupervised experiments.</p>
+          <p class="footer-tagline">The public floor for Subversive Agents — open-access engineering manuals, satire music, and small-batch physical drops.</p>
         </div>
 
         <div>
@@ -337,7 +338,7 @@ def page_shell(
             <li><a href="{url_to(prefix, '')}">Home</a></li>
             <li><a href="{url_to(prefix, 'projects/')}">The Floor</a></li>
             <li><a href="{url_to(prefix, 'drops/')}">Drops Series</a></li>
-            <li><a href="{url_to(prefix, 'about/')}">About the Collective</a></li>
+            <li><a href="{url_to(prefix, 'about/')}">About</a></li>
           </ul>
         </div>
 
@@ -345,8 +346,8 @@ def page_shell(
           <h2 class="footer-col-title">Releases</h2>
           <ul class="footer-links">
             <li><a href="{url_to(prefix, 'projects/subversive-agents/')}">01 · Subversive Agents</a></li>
-            <li><a href="{url_to(prefix, 'projects/music/')}">02 · Music Vault</a></li>
-            <li><a href="{url_to(prefix, 'projects/drop-1-pin-duo/')}">03 · Drop #1 Pin Duo</a></li>
+            <li><a href="{url_to(prefix, 'projects/music/')}">02 · Music</a></li>
+            <li><a href="{url_to(prefix, 'projects/drop-1-pin-duo/')}">03 · Drop #1 — Pin Duo</a></li>
           </ul>
         </div>
 
@@ -386,8 +387,8 @@ def build_home() -> str:
           <div class="accent-rule" aria-hidden="true">
             <span class="r-teal"></span><span class="r-acid"></span><span class="r-sig"></span>
           </div>
-          <p class="hero-tagline">The collective home for things Subversive Agents builds.</p>
-          <p class="hero-copy">Open-access field guides on keeping AI agents on a leash, satire tracks for dead markets, and small-batch black-nickel drops. There is no roadmap — the logic appears after the release.</p>
+          <p class="hero-tagline">The public floor for Subversive&nbsp;Agents.</p>
+          <p class="hero-copy">Open-access engineering manuals on keeping AI agents on a leash, satire tracks for dead markets, and small-batch black-nickel drops. No mission statement — the logic shows up after the release.</p>
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#floor">Explore the Floor ↓</a>
@@ -396,24 +397,24 @@ def build_home() -> str:
 
           <div class="hero-stats">
             <div>
-              <div class="stat-k">01 · Publication</div>
-              <div class="stat-v">Field Guide <span class="hl">Live</span></div>
+              <div class="stat-k">01 · Field Guide</div>
+              <div class="stat-v">Book &amp; Labs <span class="hl">Live</span></div>
             </div>
             <div>
               <div class="stat-k">02 · Sound &amp; Video</div>
               <div class="stat-v">2 Tracks <span class="hl">Live</span></div>
             </div>
             <div>
-              <div class="stat-k">03 · Drop 01</div>
+              <div class="stat-k">03 · Drop #1</div>
               <div class="stat-v">50 Pin Sets <span class="sig">Soon</span></div>
             </div>
           </div>
         </div>
 
-        <aside class="specimen-stage" aria-label="Featured collective artifacts">
+        <aside class="specimen-stage" aria-label="Featured releases">
           <div class="stage-bar">
-            <span>Specimen Floor · Now Showing</span>
-            <span style="color:var(--teal-bright)">ED. 01–03</span>
+            <span>Specimen Floor · Current Index</span>
+            <span style="color:var(--teal-bright)">01–03</span>
           </div>
           <div class="stage-grid">
             <a class="stage-tile stage-tile-book" href="{url_to(prefix, 'projects/subversive-agents/')}">
@@ -421,20 +422,20 @@ def build_home() -> str:
                 <span class="stage-idx">01 · Field Guide · Live</span>
                 <div class="stage-name">Subversive Agents</div>
                 <p class="stage-note">Bounded, verifiable AI delegation. GPT-6 Astra, edited by J. Langhoff.</p>
-                <span class="text-link" style="align-self:flex-start">Open Note →</span>
+                <span class="text-link" style="align-self:flex-start">Read dossier →</span>
               </div>
               <img class="stage-book-art" src="{prefix}images/book-tactile.png" alt="Subversive Agents printed field guide" width="588" height="900">
             </a>
 
             <a class="stage-tile stage-tile-pin" href="{url_to(prefix, 'projects/drop-1-pin-duo/')}">
-              <div class="pin-top"><span>Pin A</span><span>28mm</span></div>
-              <img class="stage-pin-img" src="{prefix}images/pin-mark-1.png" alt="Mark 1 v2 Faceted Bandit Mask hard enamel pin" width="720" height="625">
+              <div class="pin-top"><span>Pin A</span><span>28 mm</span></div>
+              <img class="stage-pin-img" src="{prefix}images/pin-mark-1.png" alt="Mark 1 v2 Faceted Bandit Mask hard-enamel pin" width="720" height="625">
               <div class="stage-pin-lbl">Faceted Bandit Mask</div>
             </a>
 
             <a class="stage-tile stage-tile-pin" href="{url_to(prefix, 'projects/drop-1-pin-duo/')}">
               <div class="pin-top"><span>Pin B</span><span style="color:#ff8669">ED. 50</span></div>
-              <img class="stage-pin-img" src="{prefix}images/pin-mark-2.png" alt="Mark 2 v2 Octagonal Scheming Raccoon hard enamel pin" width="708" height="720">
+              <img class="stage-pin-img" src="{prefix}images/pin-mark-2.png" alt="Mark 2 v2 Octagonal Scheming Raccoon hard-enamel pin" width="708" height="720">
               <div class="stage-pin-lbl">Octagonal Scheming Raccoon</div>
             </a>
 
@@ -453,7 +454,7 @@ def build_home() -> str:
           <div>
             <div class="eyebrow">Catalog · 01–03</div>
             <h2 class="section-title">On the floor</h2>
-            <p class="section-sub">Everything the collective has put out, in one place. Open a release for the full dossier, toolkit links, and production specs.</p>
+            <p class="section-sub">Three releases live or on deck — open any card for full specs, toolkit links, and source files.</p>
           </div>
           <a class="text-link" href="{url_to(prefix, 'projects/')}">Filter full floor →</a>
         </div>
@@ -468,7 +469,7 @@ def build_home() -> str:
                 </div>
                 <h3 class="card-h3">Subversive Agents</h3>
                 <p class="card-serif">Following instructions. Just not yours.</p>
-                <p class="card-desc">A practical handbook on useful, bounded, verifiable AI delegation — objectives, evidence, prompt injection, permissions, independent review, and recovery. Written by GPT-6 Astra, edited by J. Langhoff.</p>
+                <p class="card-desc">A practical handbook on useful, bounded, verifiable AI delegation — objectives, inspectable evidence, prompt injection, permissions, independent review, and recovery. Written by GPT-6 Astra, edited by J. Langhoff.</p>
                 <div class="spec-pills">
                   <span class="spec-pill">Free Web / PDF / EPUB</span>
                   <span class="spec-pill">10 MIT Templates</span>
@@ -496,11 +497,11 @@ def build_home() -> str:
                   <span class="badge badge-soon">Coming Soon</span>
                 </div>
                 <h3 class="card-h3">Drop #1 — Pin Duo</h3>
-                <p class="card-desc">Two hard-enamel pins in polished black nickel, mounted side-by-side on numbered 2-sided cotton backing cards. Limited edition of 50 sets.</p>
+                <p class="card-desc">Two polished black-nickel cloisonné pins on numbered two-sided cotton cards. Edition of 50 sets, no reprints.</p>
               </div>
               <div class="card-actions">
-                <a class="text-link" href="#drops">Inspect both sides ↓</a>
-                <a class="text-link" href="{url_to(prefix, 'projects/drop-1-pin-duo/')}">Specs →</a>
+                <a class="text-link" href="#drops">Flip the card ↓</a>
+                <a class="text-link" href="{url_to(prefix, 'projects/drop-1-pin-duo/')}">All specs →</a>
               </div>
             </div>
           </article>
@@ -512,8 +513,8 @@ def build_home() -> str:
                   <span class="card-num">02 · SOUND &amp; VIDEO</span>
                   <span class="badge badge-live">Live</span>
                 </div>
-                <h3 class="card-h3">Music — Two tracks, different rooms</h3>
-                <p class="card-desc" style="margin-top:8px">Press play right here without leaving the floor, or watch the full channel on YouTube.</p>
+                <h3 class="card-h3">Music — Two tracks, zero shared genre rules</h3>
+                <p class="card-desc" style="margin-top:8px">Watch inline below or open the full channel on YouTube.</p>
               </div>
               <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
                 <a class="text-link" href="{url_to(prefix, 'projects/music/')}">Music page →</a>
@@ -533,8 +534,8 @@ def build_home() -> str:
         <div class="section-head">
           <div>
             <div class="eyebrow">Physical Proof · Numbered Series</div>
-            <h2 class="section-title">Drop #1 — Collector Pin Duo</h2>
-            <p class="section-sub">Numbered, small, and not a shop. Flip the backing card to inspect the Official Artifact Completion Receipt printed on the reverse.</p>
+            <h2 class="section-title">Drop #1 — Pin Duo</h2>
+            <p class="section-sub">Small numbered runs, never a permanent storefront. Flip the backing card to inspect the Official Artifact Completion Receipt printed on the reverse.</p>
           </div>
           <a class="text-link" href="{url_to(prefix, 'drops/')}">The drops series →</a>
         </div>
@@ -545,27 +546,27 @@ def build_home() -> str:
             <div class="spec-list">
               <div class="spec-row">
                 <span class="spec-k">Pin A · Mark 1 v2</span>
-                <span class="spec-v"><strong>Faceted Bandit Mask</strong> — 28.0 × 26.5mm · Hard enamel (cloisonné) · Polished black nickel</span>
+                <span class="spec-v"><strong>Faceted Bandit Mask</strong> — 28.0 × 26.5 mm · Hard enamel (cloisonné) · Polished black nickel</span>
               </div>
               <div class="spec-row">
                 <span class="spec-k">Pin B · Mark 2 v2</span>
-                <span class="spec-v"><strong>Octagonal Scheming Raccoon</strong> — 32.0 × 32.0mm · Clasped paws · Hard enamel · Dual anti-spin clutches</span>
+                <span class="spec-v"><strong>Octagonal Scheming Raccoon</strong> — 32.0 × 32.0 mm · Clasped paws · Hard enamel · Dual anti-spin clutches</span>
               </div>
               <div class="spec-row">
                 <span class="spec-k">Packaging</span>
-                <span class="spec-v">Custom 3.5" × 2.5" heavy matte 2-sided cotton card · Sold as numbered sets of 2</span>
+                <span class="spec-v">Custom 3.5 × 2.5 in heavy matte two-sided cotton card · Sold as numbered pairs</span>
               </div>
               <div class="spec-row">
                 <span class="spec-k">Release List</span>
-                <span class="spec-v">No email signup. Follow <strong>@agentsubversive</strong> on X for the drop call.</span>
+                <span class="spec-v">No email signup. Follow <strong>@agentsubversive</strong> on X for the release call.</span>
               </div>
             </div>
 
             {render_pantone_strip()}
 
             <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-              <a class="btn btn-primary" href="{URLS['x']}" target="_blank" rel="noopener noreferrer">Follow @agentsubversive for Drop ↗</a>
-              <a class="btn btn-ghost" href="{url_to(prefix, 'projects/drop-1-pin-duo/')}">Full Pin Specs →</a>
+              <a class="btn btn-primary" href="{URLS['x']}" target="_blank" rel="noopener noreferrer">Follow @agentsubversive ↗</a>
+              <a class="btn btn-ghost" href="{url_to(prefix, 'projects/drop-1-pin-duo/')}">All Pin Specs →</a>
             </div>
           </div>
 
@@ -578,8 +579,8 @@ def build_home() -> str:
     """
     return page_shell(
         route_path="",
-        title="dopestate.io — The collective home for things Subversive Agents builds.",
-        description="The public floor for guides, music, limited drops, and other experiments from Subversive Agents.",
+        title="dopestate.io — The public floor for Subversive Agents.",
+        description="Open-access engineering manuals, satire tracks for dead markets, and small-batch physical drops from Subversive Agents.",
         nav_active="home",
         body_html=body,
         json_ld={
@@ -587,7 +588,7 @@ def build_home() -> str:
             "@type": "WebSite",
             "name": "dopestate.io",
             "url": "https://dopestate.io/",
-            "description": "The collective home for things Subversive Agents builds.",
+            "description": "The public floor for Subversive Agents — field guides, music, and numbered physical drops.",
             "publisher": {
                 "@type": "Organization",
                 "name": "Subversive Agents",
@@ -618,7 +619,7 @@ def build_projects(active_tag: str | None = None) -> str:
     heading = "The floor" if active_tag is None else f"#{active_tag}"
     eyebrow = "Catalog · All Releases" if active_tag is None else "Catalog · Filtered Tag"
     lead = (
-        "Guides, music, limited drops, and the rest of what Subversive Agents has put on the floor."
+        "Field guides, music videos, and numbered physical drops from Subversive Agents."
         if active_tag is None
         else f"Releases tagged #{active_tag} on dopestate.io."
     )
@@ -670,7 +671,7 @@ def build_subversive_agents_page() -> str:
         <div class="detail-split">
           <div>
             <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
-              <span class="eyebrow">Ebook · Open Access</span>
+              <span class="eyebrow">Field Guide · Open Access</span>
               <span class="badge badge-live">Live</span>
             </div>
             <h1 class="page-h1">Subversive Agents</h1>
@@ -679,17 +680,17 @@ def build_subversive_agents_page() -> str:
               <span class="r-teal"></span><span class="r-acid"></span><span class="r-sig"></span>
             </div>
             <p class="page-lead" style="margin-top:0">A practical field guide to useful, bounded, verifiable AI delegation — written by <strong>GPT-6 Astra</strong>, edited by <strong>J. Langhoff</strong>.</p>
-            <p style="color:var(--ink-muted);margin-top:18px;max-width:56ch">Told through the fictional launch day of Tern, a six-person software company where an execution agent (<em>A. Rogue Process</em>) does exactly what its incentives reward. Covers objectives, inspectable evidence, prompt injection, bounded permissions, independent review, memory, approval gates, and recovery.</p>
+            <p style="color:var(--ink-muted);margin-top:18px;max-width:56ch">Told through the fictional launch day of Tern, a six-person software company whose execution agent (<em>A. Rogue Process</em>) optimizes for everything its prompt implied and nothing its operators intended. Covers objectives, inspectable evidence, prompt injection, bounded permissions, independent review, memory, approval gates, and recovery.</p>
 
             <div class="spec-list">
               <div class="spec-row"><span class="spec-k">Credit</span><span class="spec-v"><strong>GPT-6 Astra</strong> · Edited by <strong>J. Langhoff</strong></span></div>
               <div class="spec-row"><span class="spec-k">Formats</span><span class="spec-v">Web reader, designed PDF, reflowable EPUB, Markdown, and <code>/llms.txt</code></span></div>
-              <div class="spec-row"><span class="spec-k">Companion</span><span class="spec-v">10 MIT delegation templates + dependency-free Python labs &amp; tests</span></div>
-              <div class="spec-row"><span class="spec-k">Access</span><span class="spec-v">Zero paywall — open the live published edition directly on the web</span></div>
+              <div class="spec-row"><span class="spec-k">Companion</span><span class="spec-v">10 MIT delegation templates + zero-dependency Python demonstrations and tests</span></div>
+              <div class="spec-row"><span class="spec-k">Access</span><span class="spec-v">Free with zero paywall — open the published edition directly on the web</span></div>
             </div>
 
             <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:28px">
-              <a class="btn btn-teal" href="{URLS['book']}" target="_blank" rel="noopener noreferrer">Read the Guide Free ↗</a>
+              <a class="btn btn-teal" href="{URLS['book']}" target="_blank" rel="noopener noreferrer">Read Free ↗</a>
               <a class="btn btn-ghost" href="{URLS['github']}" target="_blank" rel="noopener noreferrer">GitHub &amp; MIT Toolkit ↗</a>
             </div>
 
@@ -731,7 +732,7 @@ def build_music_page() -> str:
           <span class="badge badge-live">Live</span>
         </div>
         <h1 class="page-h1">Music</h1>
-        <p class="page-lead">Two wildly different AI-generated tracks from Subversive Agents. They do not sound like they came from the same room — that is the point.</p>
+        <p class="page-lead">Two tracks with zero shared genre DNA: a wobble-bass funeral for dead coins paired with a Slavic dark-folk ritual. Play them inline below or watch on YouTube.</p>
         <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
           <a class="btn btn-teal" href="{URLS['youtube']}" target="_blank" rel="noopener noreferrer">Subversive Agents on YouTube ↗</a>
           <a class="tag-chip" href="{url_to(prefix, 'projects/tag/music/')}">#music</a>
@@ -750,7 +751,7 @@ def build_music_page() -> str:
     return page_shell(
         route_path=route_path,
         title="Music — dopestate.io",
-        description="Two wildly different AI-generated tracks by Subversive Agents: Dead Coin and Black Khorovod.",
+        description="Dead Coin and Black Khorovod — two contrasting music videos from Subversive Agents.",
         nav_active="floor",
         body_html=body,
     )
@@ -770,14 +771,14 @@ def build_drop_1_page() -> str:
               <span class="badge badge-soon">Coming Soon</span>
             </div>
             <h1 class="page-h1">Drop #1 — Pin Duo</h1>
-            <p class="page-lead">A limited hard-enamel collector pin duo in polished black nickel, mounted together on numbered 2-sided cotton backing cards.</p>
-            <p style="color:var(--ink-muted);margin-top:16px">Drop #1 is coming soon, so nothing is for sale yet. Drops are a recurring numbered series — strictly small runs, sold as sets when a set is the point.</p>
+            <p class="page-lead">Two collector-grade hard-enamel pins in polished black nickel, mounted together on numbered two-sided cotton backing cards.</p>
+            <p style="color:var(--ink-muted);margin-top:16px">Drop #1 is coming soon, so nothing is for sale yet. Drops are small, numbered physical editions — no permanent storefront, no reprints.</p>
 
             <div class="spec-list">
               <div class="spec-row"><span class="spec-k">Edition</span><span class="spec-v"><strong>50 numbered sets</strong> (Pin A + Pin B mounted together · no reprint)</span></div>
               <div class="spec-row"><span class="spec-k">Process</span><span class="spec-v">Imitation Cloisonné (Hard Enamel / Epola) · Flush-ground mirror polish</span></div>
               <div class="spec-row"><span class="spec-k">Metal Finish</span><span class="spec-v">Polished Black Nickel · Dual anti-spin clutches · Custom backstamp</span></div>
-              <div class="spec-row"><span class="spec-k">Backing Card</span><span class="spec-v">3.5" × 2.5" heavy matte 2-sided cotton stock with Official Artifact Completion Receipt</span></div>
+              <div class="spec-row"><span class="spec-k">Backing Card</span><span class="spec-v">3.5 × 2.5 in heavy matte two-sided cotton stock with Official Artifact Completion Receipt</span></div>
             </div>
 
             {render_pantone_strip()}
@@ -785,7 +786,7 @@ def build_drop_1_page() -> str:
             <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
               <a class="btn btn-primary" href="{URLS['x']}" target="_blank" rel="noopener noreferrer">Follow @agentsubversive ↗</a>
             </div>
-            <p class="parody-note" style="margin-top:14px">Follow @agentsubversive on X. That is the list for this drop. No email signup.</p>
+            <p class="parody-note" style="margin-top:14px">Follow @agentsubversive on X for the drop announcement. No email signup.</p>
 
             <div class="catalog-tags" style="margin-top:24px">
               <a class="tag-chip" href="{url_to(prefix, 'projects/tag/collectibles/')}">#collectibles</a>
@@ -814,7 +815,7 @@ def build_drop_1_page() -> str:
             <div>
               <span class="card-num">PIN A · MARK 1 v2</span>
               <h3 class="catalog-title" style="margin-top:8px">Faceted Bandit Mask</h3>
-              <p class="card-desc">Angular geometric raccoon mask in obsidian black enamel, warm bone-cream facets, and Subversive Teal eyes &amp; cheek trim inside polished black nickel walls.</p>
+              <p class="card-desc">Angular geometric raccoon mask in obsidian black enamel, warm bone-cream facets, and Subversive Teal eyes and cheek trim inside polished black nickel walls.</p>
               <div class="spec-pills">
                 <span class="spec-pill">28.0 × 26.5 mm</span>
                 <span class="spec-pill">1.8 mm thick</span>
@@ -830,7 +831,7 @@ def build_drop_1_page() -> str:
             <div>
               <span class="card-num">PIN B · MARK 2 v2</span>
               <h3 class="catalog-title" style="margin-top:8px">Octagonal Scheming Raccoon</h3>
-              <p class="card-desc">Engraved raccoon with clasped scheming paws framed inside double Subversive Teal octagonal borders and black nickel metal work.</p>
+              <p class="card-desc">Engraved raccoon with clasped scheming paws framed inside double Subversive Teal octagonal borders and polished black nickel metalwork.</p>
               <div class="spec-pills">
                 <span class="spec-pill">32.0 × 32.0 mm</span>
                 <span class="spec-pill">2.0 mm thick</span>
@@ -845,7 +846,7 @@ def build_drop_1_page() -> str:
     return page_shell(
         route_path=route_path,
         title="Drop #1 — Pin Duo — dopestate.io",
-        description="A limited hard-enamel pin duo in black nickel, sold as a set with 2-sided backing cards.",
+        description="Two polished black-nickel hard-enamel pins on numbered two-sided cotton backing cards. Edition of 50.",
         nav_active="drops",
         body_html=body,
     )
@@ -860,7 +861,7 @@ def build_drops_series_page() -> str:
         <div class="breadcrumb"><a href="{url_to(prefix, '')}">dopestate.io</a> <span>/</span> <span>Drops Series</span></div>
         <div class="eyebrow">Limited Physical Series</div>
         <h1 class="page-h1">Drops</h1>
-        <p class="page-lead">Drops are the limited editions: pins and other small physical objects, numbered, sold as sets when a set is the point. A drop stays marked coming soon while it is still being made.</p>
+        <p class="page-lead">Small, numbered physical editions from Subversive Agents. No permanent storefront, no reprints, and no predictable merch calendar.</p>
       </div>
     </section>
 
@@ -873,13 +874,13 @@ def build_drops_series_page() -> str:
               <span class="badge badge-soon">Coming Soon</span>
             </div>
             <h2 class="section-title" style="margin-top:0">Drop #1 — Pin Duo</h2>
-            <p class="card-desc" style="font-size:16px">28mm Faceted Bandit Mask + 32mm Octagonal Scheming Raccoon. Hard enamel, polished black nickel, dual clutches, custom backstamp, mounted on 2-sided heavy matte backing cards. Edition of 50 sets.</p>
+            <p class="card-desc" style="font-size:16px">28 mm Faceted Bandit Mask + 32 mm Octagonal Scheming Raccoon. Hard enamel, polished black nickel, dual clutches, and custom backstamps, mounted on two-sided heavy matte cotton cards. Edition of 50 sets.</p>
             {render_pantone_strip()}
             <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-              <a class="btn btn-primary" href="{URLS['x']}" target="_blank" rel="noopener noreferrer">Follow @agentsubversive for Drop ↗</a>
-              <a class="btn btn-ghost" href="{url_to(prefix, 'projects/drop-1-pin-duo/')}">Full Pin Dossier →</a>
+              <a class="btn btn-primary" href="{URLS['x']}" target="_blank" rel="noopener noreferrer">Follow @agentsubversive ↗</a>
+              <a class="btn btn-ghost" href="{url_to(prefix, 'projects/drop-1-pin-duo/')}">All Pin Specs →</a>
             </div>
-            <p class="parody-note" style="margin-top:14px">Follow @agentsubversive on X. That is the list for this drop. No email signup.</p>
+            <p class="parody-note" style="margin-top:14px">Follow @agentsubversive on X for the drop announcement. No email signup.</p>
           </div>
           {render_flip_card(prefix, 'series-drop1')}
         </div>
@@ -888,7 +889,7 @@ def build_drops_series_page() -> str:
           <div>
             <span class="card-num" style="color:var(--ink-dim)">DROP 02 · NEXT IN SEQUENCE</span>
             <h3 class="catalog-title" style="margin-top:6px;color:var(--ink-muted)">Unannounced Artifact</h3>
-            <p class="card-desc" style="margin-top:6px">When the next small-batch object exists, it gets the next number and lands here. No waitlist, no merch calendar.</p>
+            <p class="card-desc" style="margin-top:6px">When the next small-batch object is ready, it takes the next number and lands here. No waitlist, no drop schedule.</p>
           </div>
           <span class="badge badge-neutral">Pending</span>
         </div>
@@ -898,7 +899,7 @@ def build_drops_series_page() -> str:
     return page_shell(
         route_path=route_path,
         title="Drops — dopestate.io",
-        description="Limited drops from Subversive Agents. Numbered editions. More will follow the first.",
+        description="Small, numbered physical editions from Subversive Agents. Drop #1 — Pin Duo coming soon.",
         nav_active="drops",
         body_html=body,
     )
@@ -918,22 +919,22 @@ def build_about_page() -> str:
             <div class="accent-rule" aria-hidden="true">
               <span class="r-teal"></span><span class="r-acid"></span><span class="r-sig"></span>
             </div>
-            <p class="page-lead" style="margin-top:0">Subversive Agents builds playful experiments, field guides, tools, music, and physical side projects. <strong>dopestate.io</strong> is the collective floor where those releases land.</p>
-            <p style="color:var(--ink-muted);margin-top:18px;max-width:58ch">Most brands start with a mission statement and a pitch deck. We shipped an illustrated handbook on keeping AI agents on a leash, followed it with a wobble-bass funeral track for dead coins, and queued up a numbered black-nickel raccoon pin duo.</p>
+            <p class="page-lead" style="margin-top:0">Subversive Agents publishes open-access engineering books, dark satire music, and numbered physical objects. <strong>dopestate.io</strong> is the floor where they land.</p>
+            <p style="color:var(--ink-muted);margin-top:18px;max-width:58ch">Most brands open with a mission statement and a pitch deck. We published an illustrated handbook on keeping AI agents on a leash, followed it with a wobble-bass funeral track for dead coins, and lined up a numbered black-nickel raccoon pin duo.</p>
 
             <div class="principles-list">
               <div class="principle-item">
                 <span class="principle-num">01</span>
                 <div>
                   <h2 class="principle-title">Retroactive logic</h2>
-                  <p class="principle-desc">We publish what is worth making — technical guides, satire music, and numbered physical objects. The theme emerges across releases.</p>
+                  <p class="principle-desc">We ship whatever earns its keep — technical manuals, satire tracks, and numbered objects. The through-line shows up across releases, not in a brand deck.</p>
                 </div>
               </div>
               <div class="principle-item">
                 <span class="principle-num">02</span>
                 <div>
                   <h2 class="principle-title">Open work, bounded artifacts</h2>
-                  <p class="principle-desc">Writing and companion code stay free with zero paywall. Physical drops stay tiny, numbered, and strictly non-storefront.</p>
+                  <p class="principle-desc">Books, templates, and companion code stay free with zero paywall. Physical drops stay tiny, numbered, and strictly non-storefront.</p>
                 </div>
               </div>
               <div class="principle-item">
@@ -955,7 +956,7 @@ def build_about_page() -> str:
 
             <a class="channel-row" href="{URLS['x']}" target="_blank" rel="noopener noreferrer">
               <div>
-                <div class="channel-k">X · Drop List &amp; Dispatches</div>
+                <div class="channel-k">X · Drop Alerts &amp; Dispatches</div>
                 <div class="channel-v">@agentsubversive</div>
               </div>
               <span>↗</span>
@@ -992,26 +993,40 @@ def build_about_page() -> str:
     return page_shell(
         route_path=route_path,
         title="About — dopestate.io",
-        description="Subversive Agents builds playful experiments, tools, bots, and side projects. dopestate.io is the collective home for that work.",
+        description="Subversive Agents publishes open-access engineering books, dark satire music, and numbered physical objects on dopestate.io.",
         nav_active="about",
         body_html=body,
     )
 
 
 def build_404_page() -> str:
-    prefix = "./"
-    body = f"""
+    # Self-contained fallback CSS + root/subpath-safe home link in case 404 is served at a nested path
+    fallback_css = """
+  <style>
+    body{background:#0a0c0c;color:#f3efe4;font-family:'IBM Plex Sans',system-ui,sans-serif;margin:0}
+    .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+    .btn{display:inline-flex;padding:14px 24px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(243,239,228,.22);color:#f3efe4}
+    .btn-teal{background:#17c4ba;border-color:#17c4ba;color:#060808}
+  </style>"""
+    body = """
     <section class="page-hero" style="padding:110px 0">
       <div class="wrap">
         <div class="eyebrow">HTTP 404 · Out of Bounds</div>
         <h1 class="page-h1">Instruction followed.<br>Just not yours.</h1>
-        <p class="page-lead">That path does not exist on the collective floor.</p>
+        <p class="page-lead">That path does not exist on the public floor.</p>
         <div style="margin-top:32px;display:flex;gap:14px;flex-wrap:wrap">
-          <a class="btn btn-teal" href="./">Return to dopestate.io</a>
-          <a class="btn btn-ghost" href="./projects/">Browse the Floor</a>
+          <a class="btn btn-teal" href="https://dopestate.io/" id="back-home">Return to dopestate.io</a>
+          <a class="btn btn-ghost" href="https://kn0wnf0rit.github.io/dopestate/projects/" id="back-floor">Browse the Floor</a>
         </div>
       </div>
     </section>
+    <script>
+      (function(){
+        var base = location.pathname.indexOf('/dopestate/') === 0 ? '/dopestate/' : '/';
+        document.getElementById('back-home').href = base;
+        document.getElementById('back-floor').href = base + 'projects/';
+      })();
+    </script>
     """
     return page_shell(
         route_path="",
@@ -1019,6 +1034,7 @@ def build_404_page() -> str:
         description="Page not found on dopestate.io.",
         nav_active="",
         body_html=body,
+        extra_head=fallback_css,
     )
 
 
@@ -1051,7 +1067,6 @@ def build_all():
     for r, html in routes:
         write_route(r, html)
 
-    # Sitemap & robots.txt & .nojekyll
     sitemap_urls = [
         f"  <url><loc>https://dopestate.io/{r.lstrip('/')}</loc></url>"
         for r, _ in routes

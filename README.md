@@ -1,6 +1,6 @@
 # dopestate.io
 
-**The collective home for things Subversive Agents builds.**
+**The public floor for Subversive Agents.**
 
 Zero-dependency static site for [dopestate.io](https://dopestate.io/) — designed for instant deployment on GitHub Pages, Cloudflare Pages, or Vercel with full relative-path support (runs identically at both `https://kn0wnf0rit.github.io/dopestate/` and `https://dopestate.io/`).
 
