@@ -93,7 +93,7 @@ PROJECTS = [
         "status_label": "In Quoting",
         "title": "Drop #1 — Pin Duo",
         "tagline": "Edition of 50. Polished black nickel.",
-        "summary": "A numbered hard-enamel collector pin duo (28mm Faceted Bandit Mask + 32mm Octagonal Scheming Seal) on 2-sided cotton backing cards.",
+        "summary": "A numbered hard-enamel collector pin duo (28mm Faceted Bandit Mask + 32mm Octagonal Scheming Raccoon) on 2-sided cotton backing cards.",
         "tags": ["collectibles", "drops"],
         "route": "projects/drop-1-pin-duo/",
         "media_type": "drop",
@@ -137,7 +137,7 @@ def render_track_card(track: dict) -> str:
 
 
 def render_flip_card(prefix: str, uid: str = "drop1") -> str:
-    front_cap = "Front — 28mm Faceted Bandit Mask & 32mm Octagonal Scheming Seal on 3.5×2.5in heavy cotton backing card (Edition 01/50)."
+    front_cap = "Front — 28mm Faceted Bandit Mask & 32mm Octagonal Scheming Raccoon on 3.5×2.5in heavy cotton backing card (Edition 01/50)."
     back_cap = "Back — Official Artifact Completion Receipt: UNANIMOUSLY APPROVED // INDEPENDENTLY UNVERIFIED."
     return f"""<div class="flip-shell" data-flip-root="{uid}">
   <div class="flip-controls">
@@ -150,7 +150,7 @@ def render_flip_card(prefix: str, uid: str = "drop1") -> str:
   <div class="flip-scene" data-flip-scene tabindex="0" role="button" aria-pressed="false" aria-label="Flip backing card between front pin duo and back artifact receipt" data-cap-front="{escape(front_cap)}" data-cap-back="{escape(back_cap)}">
     <div class="flip-card">
       <div class="flip-face flip-front">
-        <img src="{prefix}images/drop-1-pin-duo.jpg" alt="Faceted Bandit Mask and Octagonal Scheming Seal enamel pins on backing card, Subversive Agents edition 01/50" width="1800" height="1200" loading="eager">
+        <img src="{prefix}images/drop-1-pin-duo.jpg" alt="Faceted Bandit Mask and Octagonal Scheming Raccoon enamel pins on backing card, Subversive Agents edition 01/50" width="1800" height="1200" loading="eager">
       </div>
       <div class="flip-face flip-back">
         <img src="{prefix}images/backer-card-receipt.jpg" alt="Back of backing card: Official Artifact Completion Receipt — Unanimously approved, independently unverified" width="1125" height="825" loading="eager">
@@ -434,8 +434,8 @@ def build_home() -> str:
 
             <a class="stage-tile stage-tile-pin" href="{url_to(prefix, 'projects/drop-1-pin-duo/')}">
               <div class="pin-top"><span>Pin B</span><span style="color:#ff8669">ED. 50</span></div>
-              <img class="stage-pin-img" src="{prefix}images/pin-mark-2.png" alt="Mark 2 v2 Octagonal Scheming Seal hard enamel pin" width="708" height="720">
-              <div class="stage-pin-lbl">Octagonal Scheming Seal</div>
+              <img class="stage-pin-img" src="{prefix}images/pin-mark-2.png" alt="Mark 2 v2 Octagonal Scheming Raccoon hard enamel pin" width="708" height="720">
+              <div class="stage-pin-lbl">Octagonal Scheming Raccoon</div>
             </a>
 
             <a class="stage-footer-link" href="#music">
@@ -549,7 +549,7 @@ def build_home() -> str:
               </div>
               <div class="spec-row">
                 <span class="spec-k">Pin B · Mark 2 v2</span>
-                <span class="spec-v"><strong>Octagonal Scheming Seal w/ Paws</strong> — 32.0 × 32.0mm · Hard enamel · Dual anti-spin clutches</span>
+                <span class="spec-v"><strong>Octagonal Scheming Raccoon</strong> — 32.0 × 32.0mm · Clasped paws · Hard enamel · Dual anti-spin clutches</span>
               </div>
               <div class="spec-row">
                 <span class="spec-k">Packaging</span>
@@ -825,11 +825,11 @@ def build_drop_1_page() -> str:
 
           <article class="pin-spec-card">
             <div class="pin-spec-art">
-              <img src="{prefix}images/pin-mark-2.png" alt="Mark 2 v2 Octagonal Scheming Seal enamel pin isolated" width="708" height="720">
+              <img src="{prefix}images/pin-mark-2.png" alt="Mark 2 v2 Octagonal Scheming Raccoon enamel pin isolated" width="708" height="720">
             </div>
             <div>
               <span class="card-num">PIN B · MARK 2 v2</span>
-              <h3 class="catalog-title" style="margin-top:8px">Octagonal Scheming Seal w/ Paws</h3>
+              <h3 class="catalog-title" style="margin-top:8px">Octagonal Scheming Raccoon</h3>
               <p class="card-desc">Engraved raccoon with clasped scheming paws framed inside double Subversive Teal octagonal borders and black nickel metal work.</p>
               <div class="spec-pills">
                 <span class="spec-pill">32.0 × 32.0 mm</span>
@@ -873,7 +873,7 @@ def build_drops_series_page() -> str:
               <span class="badge badge-soon">In Production Quoting</span>
             </div>
             <h2 class="section-title" style="margin-top:0">Drop #1 — Pin Duo</h2>
-            <p class="card-desc" style="font-size:16px">28mm Faceted Bandit Mask + 32mm Octagonal Scheming Seal w/ Paws. Hard enamel, polished black nickel, dual clutches, custom backstamp, mounted on 2-sided heavy matte backing cards. Edition of 50 sets.</p>
+            <p class="card-desc" style="font-size:16px">28mm Faceted Bandit Mask + 32mm Octagonal Scheming Raccoon. Hard enamel, polished black nickel, dual clutches, custom backstamp, mounted on 2-sided heavy matte backing cards. Edition of 50 sets.</p>
             {render_pantone_strip()}
             <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
               <a class="btn btn-primary" href="{URLS['x']}" target="_blank" rel="noopener noreferrer">Follow @agentsubversive for Drop ↗</a>
