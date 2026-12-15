@@ -90,7 +90,7 @@ PROJECTS = [
         "num": "03",
         "category": "Collectibles",
         "status": "soon",
-        "status_label": "In Quoting",
+        "status_label": "Coming Soon",
         "title": "Drop #1 — Pin Duo",
         "tagline": "Edition of 50. Polished black nickel.",
         "summary": "A numbered hard-enamel collector pin duo (28mm Faceted Bandit Mask + 32mm Octagonal Scheming Raccoon) on 2-sided cotton backing cards.",
@@ -405,7 +405,7 @@ def build_home() -> str:
             </div>
             <div>
               <div class="stat-k">03 · Drop 01</div>
-              <div class="stat-v">50 Pin Sets <span class="sig">Quoting</span></div>
+              <div class="stat-v">50 Pin Sets <span class="sig">Soon</span></div>
             </div>
           </div>
         </div>
@@ -541,7 +541,7 @@ def build_home() -> str:
 
         <div class="drop-showcase">
           <div>
-            <span class="badge badge-soon">Production Quoting · Edition of 50</span>
+            <span class="badge badge-soon">Coming Soon · Edition of 50</span>
             <div class="spec-list">
               <div class="spec-row">
                 <span class="spec-k">Pin A · Mark 1 v2</span>
@@ -771,7 +771,7 @@ def build_drop_1_page() -> str:
             </div>
             <h1 class="page-h1">Drop #1 — Pin Duo</h1>
             <p class="page-lead">A limited hard-enamel collector pin duo in polished black nickel, mounted together on numbered 2-sided cotton backing cards.</p>
-            <p style="color:var(--ink-muted);margin-top:16px">The set is currently in production quoting, so nothing is for sale yet. Drops are a recurring numbered series — strictly small runs, sold as sets when a set is the point.</p>
+            <p style="color:var(--ink-muted);margin-top:16px">Drop #1 is coming soon, so nothing is for sale yet. Drops are a recurring numbered series — strictly small runs, sold as sets when a set is the point.</p>
 
             <div class="spec-list">
               <div class="spec-row"><span class="spec-k">Edition</span><span class="spec-v"><strong>50 numbered sets</strong> (Pin A + Pin B mounted together · no reprint)</span></div>
@@ -870,7 +870,7 @@ def build_drops_series_page() -> str:
           <div>
             <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
               <span class="card-num">DROP 01</span>
-              <span class="badge badge-soon">In Production Quoting</span>
+              <span class="badge badge-soon">Coming Soon</span>
             </div>
             <h2 class="section-title" style="margin-top:0">Drop #1 — Pin Duo</h2>
             <p class="card-desc" style="font-size:16px">28mm Faceted Bandit Mask + 32mm Octagonal Scheming Raccoon. Hard enamel, polished black nickel, dual clutches, custom backstamp, mounted on 2-sided heavy matte backing cards. Edition of 50 sets.</p>
@@ -919,7 +919,7 @@ def build_about_page() -> str:
               <span class="r-teal"></span><span class="r-acid"></span><span class="r-sig"></span>
             </div>
             <p class="page-lead" style="margin-top:0">Subversive Agents builds playful experiments, field guides, tools, music, and physical side projects. <strong>dopestate.io</strong> is the collective floor where those releases land.</p>
-            <p style="color:var(--ink-muted);margin-top:18px;max-width:58ch">Most brands start with a mission statement and a pitch deck. We shipped an illustrated handbook on keeping AI agents on a leash, followed it with a wobble-bass funeral track for dead coins, and sent a black-nickel raccoon pin duo to factory quoting.</p>
+            <p style="color:var(--ink-muted);margin-top:18px;max-width:58ch">Most brands start with a mission statement and a pitch deck. We shipped an illustrated handbook on keeping AI agents on a leash, followed it with a wobble-bass funeral track for dead coins, and queued up a numbered black-nickel raccoon pin duo.</p>
 
             <div class="principles-list">
               <div class="principle-item">
